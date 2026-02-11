@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduFlow | Modern School Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i> EduFlow
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+            <a href="login.html" class="btn btn-primary">Login</a>
+        </div>
+        <div class="hamburger">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Manage Your School <span class="highlight">Effortlessly</span></h1>
+            <p class="hero-subtitle">A modern, efficient, and beautiful platform for students, teachers, and administration.</p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn btn-primary">Get Started</a>
+                <a href="#features" class="btn btn-secondary">Learn More</a>
+            </div>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <h3 class="counter" data-target="1200">0</h3>
+                    <p>Students</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="85">0</h3>
+                    <p>Teachers</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="98">0</h3>
+                    <p>Success Rate %</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <!-- Utilizing a placeholder visual created with CSS/SVG if no image, or a nice abstract shape -->
+            <div class="floating-card c1">
+                <i class="fa-solid fa-user-graduate"></i>
+                <div>
+                    <h4>Students</h4>
+                    <p>1200+ Active</p>
+                </div>
+            </div>
+            <div class="floating-card c2">
+                <i class="fa-solid fa-chalkboard-user"></i>
+                <div>
+                    <h4>Teachers</h4>
+                    <p>Expert Faculty</p>
+                </div>
+            </div>
+            <div class="circle-bg"></div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="section glass-section">
+        <div class="container">
+            <h2 class="section-title">About Our School</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>EduFlow is a next-generation school management platform designed to streamline administrative tasks and enhance the learning experience. We bridge the gap between technology and education.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check-circle"></i> Digital Attendance Tracking</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Real-time Results & Performance</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Seamless Communication</li>
+                    </ul>
+                </div>
+                <div class="about-visual">
+                   <div class="glass-card">
+                       <i class="fa-solid fa-school big-icon"></i>
+                       <h3>Smart Campus</h3>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 EduFlow. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

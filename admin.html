@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EduFlow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-graduation-cap"></i> EduFlow</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active" data-view="dashboard"><a href="#"><i class="fa-solid fa-gauge-high"></i>
+                        Dashboard</a></li>
+                <li data-view="students"><a href="#"><i class="fa-solid fa-user-graduate"></i> Students</a></li>
+                <li data-view="teachers"><a href="#"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a></li>
+                <li data-view="attendance"><a href="#"><i class="fa-solid fa-calendar-check"></i> Attendance</a></li>
+                <li data-view="results"><a href="#"><i class="fa-solid fa-square-poll-vertical"></i> Results</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="index.html" class="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="toggle-sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search students, teachers...">
+                </div>
+                <div class="user-profile">
+                    <div class="theme-toggle-btn" id="theme-toggle-dashboard">
+                        <i class="fa-solid fa-moon"></i>
+                    </div>
+                    <div class="profile-info">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=6C63FF&color=fff" alt="Admin">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view-section active">
+                <h2 class="view-title">Dashboard Overview</h2>
+                <div class="stats-cards">
+                    <div class="card card-1">
+                        <div class="card-info">
+                            <h3>Total Students</h3>
+                            <h2 class="counter" data-target="1250">0</h2>
+                        </div>
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="card card-2">
+                        <div class="card-info">
+                            <h3>Total Teachers</h3>
+                            <h2 class="counter" data-target="85">0</h2>
+                        </div>
+                        <i class="fa-solid fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="card card-3">
+                        <div class="card-info">
+                            <h3>Attendance</h3>
+                            <h2 class="counter" data-target="92">0</h2>
+                            <span>% Today</span>
+                        </div>
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <div class="card card-4">
+                        <div class="card-info">
+                            <h3>Avg. Results</h3>
+                            <h2 class="counter" data-target="88">0</h2>
+                            <span>% Term 1</span>
+                        </div>
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container glass-panel">
+                        <h3>Attendance Overview</h3>
+                        <canvas id="attendanceChart"></canvas>
+                    </div>
+                    <div class="chart-container glass-panel">
+                        <h3>Student Distribution</h3>
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Students View -->
+            <section id="students-view" class="view-section">
+                <div class="section-header">
+                    <h2 class="view-title">Manage Students</h2>
+                    <button class="btn btn-primary" id="add-student-btn"><i class="fa-solid fa-plus"></i> Add
+                        Student</button>
+                </div>
+
+                <div class="table-container glass-panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Class</th>
+                                <th>Section</th>
+                                <th>Parent</th>
+                                <th>Contact</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="students-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Other views placeholders -->
+            <section id="teachers-view" class="view-section">
+                <h2 class="view-title">Manage Teachers</h2>
+                <div class="glass-panel" style="padding: 2rem; text-align: center; color: var(--text-muted);">
+                    <i class="fa-solid fa-person-chalkboard" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <p>Teacher management module coming soon.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Student -->
+    <div class="modal" id="student-modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <h2>Add New Student</h2>
+            <form id="add-student-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="student-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Class</label>
+                        <select id="student-class">
+                            <option value="1">Class 1</option>
+                            <option value="2">Class 2</option>
+                            <option value="3">Class 3</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Section</label>
+                        <select id="student-section">
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Parent Name</label>
+                    <input type="text" id="student-parent" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Student</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
